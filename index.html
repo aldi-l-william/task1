@@ -55,54 +55,60 @@
             <input type="text" class="border border-blue-500 px-4 py-2 rounded" value="MR.A"/>
         </div>
     </div>
-    <div class="border border-b border-black mb-4">
-    </div>
-    <!-- Section 3 -->
-    <div class="flex justify-start items-center gap-4 mb-4">
-        <div>
-            Profesi 
-        </div>
-        <div>
-            <select class="border border-blue-500 px-4 py-2 rounded">
-                <Option>Select</Option>
-            </select>
-        </div>
-    </div>
-    <div class="flex justify-start items-center gap-4 mb-4">
-        <div>
-            Indikasi 
-        </div>
-        <div class="flex gap-2">
-            <input type="checkbox" name="1"/>1
-            <input type="checkbox" name="2"/>2
-            <input type="checkbox" name="3"/>3
-            <input type="checkbox" name="4"/>4
-            <input type="checkbox" name="5"/>5
-        </div>
-    </div>
-    <div class="flex justify-start items-start gap-4 mb-4">
-        <div>
-            Cuci Tangan
-        </div>
-        <div class="gap-2">
+    <div id="form-container">
+    <!-- form-block pertama -->
+    <div class="form-block mb-4">
+        <div class="border border-b border-black mb-4"></div>
+        <!-- Section 3 -->
+        <div class="flex justify-start items-center gap-4 mb-4">
             <div>
-                <input type="checkbox" name="RUB"/> RUB
-                <input type="radio" name="glove"/> Tidak Glove
+                Profesi 
             </div>
             <div>
-                <input type="checkbox" name="Air M"/> Air M
-                <input type="radio" name="glove"/> GLove
+                <select class="border border-blue-500 px-4 py-2 rounded">
+                    <option>Select</option>
+                </select>
             </div>
-            <div class="flex gap-2 border border-blue-500 rounded px-4 py-2 bg-blue-500 text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-                <button>
-                    Add Item
-                </button>
+        </div>
+        <div class="flex justify-start items-center gap-4 mb-4">
+            <div>
+                Indikasi 
+            </div>
+            <div class="flex gap-2">
+                <input type="checkbox" name="indikasi-1"/>1
+                <input type="checkbox" name="indikasi-2"/>2
+                <input type="checkbox" name="indikasi-3"/>3
+                <input type="checkbox" name="indikasi-4"/>4
+                <input type="checkbox" name="indikasi-5"/>5
+            </div>
+        </div>
+        <div class="flex justify-start items-start gap-4 mb-4">
+            <div>
+                Cuci Tangan
+            </div>
+            <div class="gap-2">
+                <div>
+                    <input type="checkbox" name="RUB"/> RUB
+                    <input type="radio" name="glove-0"/> Tidak Glove
+                </div>
+                <div>
+                    <input type="checkbox" name="Air M"/> Air M
+                    <input type="radio" name="glove-0"/> Glove
+                </div>
             </div>
         </div>
     </div>
+    </div>
+    <!-- Tombol Add Item -->
+    <div class="flex gap-4 mb-4">
+        <div class="w-20"></div>
+        <div class="flex gap-2 border border-blue-500 rounded px-4 py-2 bg-blue-500 text-white">
+        <button id="add-item-btn" type="button">
+            Add Item
+        </button>
+        </div>
+    </div>
+    
     <!-- Section 4 -->
     <table width="100%">
         <thead>
@@ -149,5 +155,30 @@
             </tr>
         </tbody>
     </table>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('form-container');
+  const addBtn = document.getElementById('add-item-btn');
+  let blockIndex = 0;
+
+  addBtn.addEventListener('click', () => {
+    const block = container.querySelector('.form-block');
+    const clone = block.cloneNode(true);
+    blockIndex++;
+
+    // Ganti nama radio supaya tiap blok independen
+    clone.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.name = `glove-${blockIndex}`;
+      radio.checked = false;
+    });
+
+    // Reset semua input checkbox dan select
+    clone.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.checked = false);
+    clone.querySelectorAll('select').forEach(sel => sel.selectedIndex = 0);
+
+    container.appendChild(clone);
+  });
+});
+</script>
 </body>
 </html>
